@@ -1,0 +1,60 @@
+set QDeLeitores 8
+set i 0
+getlink Sinais 0
+getlink LEntrada 1
+getlink Entrada 2
+read Chamou? Entrada 0
+jump 5 notEqual Chamou? 1
+write -1 Entrada 0
+read AssAlvo Entrada 1
+write AssAlvo LEntrada 1
+write 1 LEntrada 0
+read SLeitorAtual Sinais i
+sensor result block1 @copper
+sensor result block1 @copper
+sensor result block1 @copper
+sensor result block1 @copper
+wait 0
+set AcabouTudo? 1
+set i 0
+read Terminou? Sinais i
+op add i i 1
+jump 24 strictEqual Terminou? -2
+jump 27 strictEqual Terminou? 2
+set AcabouTudo? 0
+jump 19 lessThan i QDeLeitores
+jump 53 strictEqual AcabouTudo? 1
+jump 17 always x false
+read Valor LEntrada 2
+read BancoSemLin LEntrada 3
+read Caixa LEntrada 4
+write Valor Entrada 2
+write BancoSemLin Entrada 3
+write Caixa Entrada 4
+write 0 LEntrada 0
+set AcabouTudo? 1
+set i 0
+read Terminou? Sinais i
+op add i i 1
+jump 40 strictEqual Terminou? 0
+set AcabouTudo? 0
+jump 36 lessThan i QDeLeitores
+jump 45 strictEqual AcabouTudo? 1
+jump 34 always x false
+sensor result block1 @copper
+sensor result block1 @copper
+write 2 Entrada 0
+read Leu? Entrada 0
+jump 45 strictEqual Leu? 2
+end
+sensor result block1 @copper
+sensor result block1 @copper
+sensor result block1 @copper
+sensor result block1 @copper
+write -2 Entrada 0
+write 0 LEntrada 0
+read Leu? Entrada 0
+jump 53 strictEqual Leu? -2
+end
+sensor result block1 @copper
+sensor result block1 @copper
