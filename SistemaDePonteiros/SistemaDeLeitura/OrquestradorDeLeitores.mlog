@@ -1,8 +1,10 @@
 set QDeLeitores 8
+format "Aí você consegue colocar a quantidade de leitores que quiser"
 set i 0
 getlink Sinais 0
 getlink LEntrada 1
 getlink Entrada 2
+write QDeLeitores LEntrada 63
 read Chamou? Entrada 0
 jump 5 notEqual Chamou? 1
 write -1 Entrada 0
