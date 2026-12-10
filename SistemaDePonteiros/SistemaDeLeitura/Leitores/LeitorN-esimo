@@ -1,0 +1,87 @@
+set DEBUGLinks @links
+read QDeLeitores cell1 63
+getlink LeitoresSinal 0
+getlink LeitorEntrada 1
+getlink Logs 2
+set Leitor N
+format "Você define qual leitor vai ser esse, personalizável"
+op add Leitor+1 Leitor 1
+op div Leituras 256 QDeLeitores
+op mul LimS Leituras Leitor+1
+op mul LimI Leituras Leitor
+format "Ele vai ler no intervalo [LimI, LimS)"
+set Linkagem 3
+op add LinkagemAss Linkagem 1
+op sub BTotais @links Linkagem
+op div BAssTotais BTotais 2
+set BAssTotaisLink @links
+format "O BAssTotais fala da quantidade sem contar a linkagem, o BAssTotaisLin fala com a linkagem"
+format "Fica mais fácil para o sistema"
+wait 0
+print "Aguardando chamada..."
+printflush Logs
+wait 0
+read Chamou? LeitorEntrada 0
+jump 22 notEqual Chamou? 1
+read AssAlvo LeitorEntrada 1
+write -1 LeitoresSinal Leitor
+wait 0
+print "Procurando a assinatura: "
+print AssAlvo
+printflush Logs
+wait 0
+format "Aqui ele vai ler de fato"
+set BAssAtualLin LinkagemAss
+set i LimI
+getlink BancoAss BAssAtualLin
+read Ass BancoAss i
+jump 61 notEqual Ass AssAlvo
+op sub BValorAtualLin BAssAtualLin 1
+getlink BancoValor BValorAtualLin
+read ValorDaAss BancoValor i
+op sub BAssSemLin BAssAtualLin Linkagem
+write ValorDaAss LeitorEntrada 2
+write BAssSemLin LeitorEntrada 3
+write i LeitorEntrada 4
+write 2 LeitoresSinal Leitor
+write 2 LeitorEntrada 0
+print "Ass["
+print AssAlvo
+print "] = "
+print ValorDaAss
+print "                                                         Endereço: "
+print BAssSemLin
+print "B"
+print i
+print "C"
+print "                                                         Aguardando confirmação do leitor"
+printflush Logs
+read Acabou? LeitorEntrada 0
+jump 57 strictEqual Acabou? 2
+write 0 LeitoresSinal Leitor
+end
+wait 0
+op add i i 1
+jump 35 lessThan i LimS
+op add BAssAtualLin BAssAtualLin 2
+read AlguemAchou? LeitorEntrada 0
+jump 84 strictEqual AlguemAchou? 2
+jump 84 strictEqual AlguemAchou? 0
+jump 33 lessThan BAssAtualLin BAssTotaisLink
+format "Aqui ele não achou nada"
+write -2 LeitoresSinal Leitor
+print "Não existe: Ass["
+print AssAlvo
+print "] "
+print "neste intervalo em nenhum banco:                                                                             "
+print LimI
+print " <= "
+print "Intervalo < "
+print LimS
+print "                                                         Aguardando confirmação do leitor"
+printflush Logs
+read Acabou? LeitorEntrada 0
+jump 81 strictEqual Acabou? 1
+jump 81 strictEqual Acabou? -2
+write 0 LeitoresSinal Leitor
+end
