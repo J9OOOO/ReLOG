@@ -1,0 +1,48 @@
+set Sinais bank1
+set LEntrada cell1
+read QDeLeitores LEntrada 62
+op div Blocos 80 QDeLeitores
+set i 0
+set LDesligados 0
+set LLIgamos 0
+set Logs message1
+read SinalDoLeitor Sinais i
+jump 13 notEqual SinalDoLeitor -1
+draw color 255 255 0 255 0 0
+op add LLIgamos LLIgamos 1
+jump 27 always SinalDoLeitor 0
+jump 16 notEqual SinalDoLeitor -2
+draw color 255 0 0 255 0 0
+jump 27 always SinalDoLeitor 0
+jump 20 notEqual SinalDoLeitor -3
+draw color 0 0 255 255 0 0
+op add LDesligados LDesligados 1
+jump 27 always SinalDoLeitor 0
+jump 23 notEqual SinalDoLeitor 2
+draw color 0 255 0 255 0 0
+jump 27 always SinalDoLeitor 0
+jump 25 notEqual SinalDoLeitor 0
+draw color 0 0 0 255 0 0
+jump 27 always SinalDoLeitor 0
+end
+op add i+1 i 1
+op mul Ix0 i Blocos
+op mul Ix1 i+1 Blocos
+op sub dx Ix1 Ix0
+draw rect Ix0 0 Blocos 80 0 0
+draw color 0 0 0 255 0 0
+draw line Ix1 0 Ix1 80 0 0
+op add i i 1
+jump 8 lessThan i QDeLeitores
+drawflush display1
+op div LLIgamos% LLIgamos QDeLeitores
+op mul LLIgamos% 1000 LLIgamos%
+op floor LLIgamos% LLIgamos% LLIgamos%
+op div LLIgamos% LLIgamos% 10
+print LLIgamos
+print " / "
+print QDeLeitores
+print " Operando, aproximadamente "
+print LLIgamos%
+print " % "
+printflush Logs
