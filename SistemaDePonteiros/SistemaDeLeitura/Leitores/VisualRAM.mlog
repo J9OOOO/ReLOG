@@ -1,0 +1,31 @@
+format "Leitor de memória do CL"
+set Entrada cell1
+set Logs message1
+set Correto? 0
+read Chamou? Entrada 0
+jump 4 notEqual Chamou? 1
+write -1 Entrada 0
+read Ass Entrada 1
+read Valor Entrada 2
+read BAssSemLin Entrada 3
+read Caixa Entrada 4
+wait 0
+wait 0
+set Linkagem 2
+op add BAssComLin BAssSemLin Linkagem
+op add BValorComLin BAssComLin 1
+getlink BAss BAssComLin
+getlink BValor BValorComLin
+read AssDaCaixa BAss Caixa
+read ValorDaCaixa BValor Caixa
+op notEqual ADC_!=_Ass AssDaCaixa Ass
+op notEqual VDC_!=_Valor ValorDaCaixa Valor
+op or ADC!=Ass_&&_VDC!=Valor ADC_!=_Ass VDC_!=_Valor
+jump 25 notEqual ADC!=Ass_&&_VDC!=Valor 1
+set Correto? 1
+print Correto?
+printflush Logs
+write Correto? Entrada 5
+write 2 Entrada 0
+read Leu? Entrada 0
+jump 29 notEqual Leu? 0
