@@ -1,32 +1,67 @@
 set QDeLeitores 8
-format "Aí você consegue colocar a quantidade de leitores que quiser"
+set QDeLeitoresREAIS 8
 set i 0
 getlink Sinais 0
 getlink LEntrada 1
 getlink Entrada 2
+set Cache cell3
+set VisualRAM cell4
 write QDeLeitores LEntrada 63
+write QDeLeitoresREAIS LEntrada 62
 read Chamou? Entrada 0
-jump 5 notEqual Chamou? 1
+jump 10 notEqual Chamou? 1
 write -1 Entrada 0
 read AssAlvo Entrada 1
 write AssAlvo LEntrada 1
-write 1 LEntrada 0
 read SLeitorAtual Sinais i
 sensor result block1 @copper
 sensor result block1 @copper
 sensor result block1 @copper
 sensor result block1 @copper
+format "Ele vai verificar o cache antes de verificar na memória"
+set i 0
+read AssPotencial Cache i
+jump 45 notEqual AssPotencial AssAlvo
+op add ValorC i 1
+op add BancoSemLinC ValorC 1
+op add CaixaC BancoSemLinC 1
+read ValorP Cache ValorC
+read BancoSemLinP Cache BancoSemLinC
+read CaixaP Cache CaixaC
+write AssAlvo VisualRAM 1
+write ValorP VisualRAM 2
+write BancoSemLinP VisualRAM 3
+write CaixaP VisualRAM 4
+write 1 VisualRAM 0
+read Acabou? VisualRAM 0
+jump 35 notEqual Acabou? 2
+read RealmenteEle? VisualRAM 5
+write 0 VisualRAM 0
+jump 44 notEqual RealmenteEle? 1
+write ValorP Entrada 2
+write BancoSemLinP Entrada 3
+write CaixaP Entrada 4
+jump 94 always RealmenteEle? 1
+jump 47 always RealmenteEle? 1
+op add i i 4
+jump 22 lessThanEq i 16
+sensor result block1 @copper
+sensor result block1 @copper
+sensor result block1 @copper
+sensor result block1 @copper
+write 1 LEntrada 0
 wait 0
 set AcabouTudo? 1
 set i 0
 read Terminou? Sinais i
 op add i i 1
-jump 24 strictEqual Terminou? -2
-jump 27 strictEqual Terminou? 2
+jump 61 strictEqual Terminou? -2
+jump 64 strictEqual Terminou? 2
+jump 61 strictEqual Terminou? -3
 set AcabouTudo? 0
-jump 19 lessThan i QDeLeitores
-jump 53 strictEqual AcabouTudo? 1
-jump 17 always x false
+jump 55 lessThan i QDeLeitores
+jump 102 strictEqual AcabouTudo? 1
+jump 53 always x false
 read Valor LEntrada 2
 read BancoSemLin LEntrada 3
 read Caixa LEntrada 4
@@ -38,16 +73,28 @@ set AcabouTudo? 1
 set i 0
 read Terminou? Sinais i
 op add i i 1
-jump 40 strictEqual Terminou? 0
+jump 77 strictEqual Terminou? 0
 set AcabouTudo? 0
-jump 36 lessThan i QDeLeitores
-jump 45 strictEqual AcabouTudo? 1
-jump 34 always x false
+jump 73 lessThan i QDeLeitores
+jump 80 strictEqual AcabouTudo? 1
+jump 71 always x false
 sensor result block1 @copper
 sensor result block1 @copper
+read AssC Cache 63
+op add ValorC AssC 1
+op add BancoSemLinC ValorC 1
+op add CaixaC BancoSemLinC 1
+write AssAlvo Cache AssC
+write Valor Cache ValorC
+write BancoSemLin Cache BancoSemLinC
+write Caixa Cache CaixaC
+op add AssC AssC 4
+jump 93 lessThan AssC 16
+set AssC 0
+write AssC Cache 63
 write 2 Entrada 0
 read Leu? Entrada 0
-jump 45 strictEqual Leu? 2
+jump 95 strictEqual Leu? 2
 end
 sensor result block1 @copper
 sensor result block1 @copper
@@ -56,7 +103,7 @@ sensor result block1 @copper
 write -2 Entrada 0
 write 0 LEntrada 0
 read Leu? Entrada 0
-jump 53 strictEqual Leu? -2
+jump 104 strictEqual Leu? -2
 end
 sensor result block1 @copper
 sensor result block1 @copper
